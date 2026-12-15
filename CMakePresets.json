@@ -1,0 +1,20 @@
+{
+  "version": 10,
+  "configurePresets": [
+    {
+      "name": "whyreset-debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "toolchainFile": "${sourceDir}/cmake/arm-gcc.cmake"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "whyreset",
+      "configurePreset": "whyreset-debug"
+    }
+  ]
+}
