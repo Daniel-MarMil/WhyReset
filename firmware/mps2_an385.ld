@@ -1,10 +1,10 @@
 ENTRY(Reset_Handler)
 
 MEMORY
-  {
-    rom (rx)  : ORIGIN = 0, LENGTH = 4M
-    ram (!rx) : ORIGIN = 0x20000000, LENGTH = 4M
-  }
+{
+  rom (rx)  : ORIGIN = 0, LENGTH = 4M
+  ram (!rx) : ORIGIN = 0x20000000, LENGTH = 4M
+}
 
 SECTIONS
 {
