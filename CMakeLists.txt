@@ -1,14 +1,43 @@
 cmake_minimum_required(VERSION 3.31)
-project(WhyReset CXX)
+project(WhyReset C CXX)
 
+set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
-add_library(vectortable firmware/vector_table.cpp)
-target_compile_features(vectortable PUBLIC cxx_std_20)
+set(linker_script ${CMAKE_CURRENT_SOURCE_DIR}/firmware/mps2_an385.ld)
 
-add_library(mylib firmware/mylib.cpp)
-target_compile_features(mylib PUBLIC cxx_std_20)
+# Every source goes directly into the executable. From a static library, the
+# linker would not pull in a handler that replaces a weak alias of the vector
+# table.
+add_executable(whyreset
+    firmware/vector_table.cpp
+    firmware/reset_handler.c
+    firmware/main.cpp
+)
 
-#add_executable(whyreset src/main.cpp)
-#target_link_libraries(whyreset PRIVATE mylib)   
+target_compile_features(whyreset PRIVATE c_std_23 cxx_std_20)
+
+target_compile_options(whyreset PRIVATE
+    -Wall
+    -Wextra
+    -ffunction-sections
+    -fdata-sections
+    --specs=nano.specs
+    $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions>
+    $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti>
+)
+
+target_link_options(whyreset PRIVATE
+    --specs=nano.specs
+    -nostartfiles  # Reset_Handler replaces the startup code of newlib
+    -T${linker_script}
+    LINKER:--gc-sections
+    LINKER:-Map=whyreset.map
+    LINKER:--print-memory-usage
+)
+
+set_target_properties(whyreset PROPERTIES
+    SUFFIX .elf
+    LINK_DEPENDS ${linker_script}  # link again when the script changes
+)
