@@ -19,7 +19,7 @@ extern "C" const std::uint32_t _estack;
 using Handler = void (*)();
 
 extern "C" {
-[[noreturn]] void Reset_Handler();  // defined in reset_handler.cpp
+[[noreturn]] void Reset_Handler();  // defined in reset_handler.c
 void Default_Handler();             // defined at the end of this file
 
 // Weak aliases of Default_Handler: a normal (strong) definition with the
