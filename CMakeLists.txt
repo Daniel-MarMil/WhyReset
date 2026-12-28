@@ -14,6 +14,7 @@ add_executable(whyreset
     firmware/vector_table.cpp
     firmware/reset_handler.c
     firmware/main.cpp
+    firmware/cmsdk_uart.cpp
 )
 
 target_compile_features(whyreset PRIVATE c_std_23 cxx_std_20)

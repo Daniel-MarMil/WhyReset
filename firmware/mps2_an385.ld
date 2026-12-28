@@ -16,6 +16,7 @@ SECTIONS
   .noinit (NOLOAD) : { *(.noinit) *(.noinit.*) } >ram
 
   _estack = ORIGIN(ram) + LENGTH(ram);
+  uart0 = 0x40004000;
   _stack_size = 0x1000;
   ASSERT(ADDR(.noinit) + SIZEOF(.noinit) + _stack_size <= _estack, "Not enough RAM for the stack")
 }
