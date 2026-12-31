@@ -22,7 +22,8 @@ Out of scope for version 1: real hardware, an RTOS, sending reports over a netwo
 ## Platform and constraints
 
 - Arm Cortex-M3, emulated with QEMU (`mps2-an385` board).
-- C++20, built with CMake and GCC (`arm-none-eabi`).
+- C++17 and C17, built with CMake and GCC (`arm-none-eabi`).
+- MISRA C++:2023 and MISRA C:2025 as a guide, with no claim of compliance.
 - No dynamic memory and no C++ exceptions.
 - If WhyReset itself fails, the device must still reset.
 

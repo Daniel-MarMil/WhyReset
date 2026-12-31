@@ -69,26 +69,26 @@ static_assert(offsetof(VectorTable, pend_sv) == 0x38);
 static_assert(offsetof(VectorTable, sys_tick) == 0x3C);
 static_assert(sizeof(VectorTable) == 0x40);
 
-// constinit: the table must be fixed data in flash. An entry that needed
+// constexpr: the table must be fixed data in flash. An entry that needed
 // code to compute it is a compile error.
 // gnu::used: a namespace-scope const has internal linkage and nothing
 // references the table, so without it GCC drops it at -Og and above.
 // gnu::section: KEEP(*(.isr_vector)) in the linker script puts it at 0x0.
 [[gnu::used, gnu::section(".isr_vector")]]
-constinit const VectorTable vector_table{
-    .initial_sp    = &_estack,
-    .reset         = Reset_Handler,
-    .nmi           = NMI_Handler,
-    .hard_fault    = HardFault_Handler,
-    .mem_manage    = MemManage_Handler,
-    .bus_fault     = BusFault_Handler,
-    .usage_fault   = UsageFault_Handler,
-    .reserved_7_10 = {},
-    .sv_call       = SVC_Handler,
-    .debug_monitor = DebugMon_Handler,
-    .reserved_13   = 0,
-    .pend_sv       = PendSV_Handler,
-    .sys_tick      = SysTick_Handler,
+constexpr VectorTable vector_table{
+    &_estack,            // initial_sp
+    Reset_Handler,       // reset
+    NMI_Handler,         // nmi
+    HardFault_Handler,   // hard_fault
+    MemManage_Handler,   // mem_manage
+    BusFault_Handler,    // bus_fault
+    UsageFault_Handler,  // usage_fault
+    {},                  // reserved_7_10
+    SVC_Handler,         // sv_call
+    DebugMon_Handler,    // debug_monitor
+    0,                   // reserved_13
+    PendSV_Handler,      // pend_sv
+    SysTick_Handler,     // sys_tick
 };
 
 // Any exception without its own handler ends here. Phase 1: stay here so

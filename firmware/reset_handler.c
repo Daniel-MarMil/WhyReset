@@ -21,7 +21,7 @@ extern uint32_t _ebss[];              // .bss: one past the last word
 
 int main(void);  // defined in main.cpp; g++ does not mangle its name
 
-[[noreturn]] void Reset_Handler(void) {
+_Noreturn void Reset_Handler(void) {
     // The loops use != because C does not define < between pointers to
     // different objects. The linker script aligns every symbol above to
     // 4 bytes, so dst always lands exactly on the end.

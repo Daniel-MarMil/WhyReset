@@ -17,8 +17,6 @@ add_executable(whyreset
     firmware/cmsdk_uart.cpp
 )
 
-target_compile_features(whyreset PRIVATE c_std_23 cxx_std_20)
-
 target_compile_options(whyreset PRIVATE
     -Wall
     -Wextra
@@ -39,6 +37,10 @@ target_link_options(whyreset PRIVATE
 )
 
 set_target_properties(whyreset PROPERTIES
+    C_STANDARD 17
+    C_STANDARD_REQUIRED ON
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED ON
     SUFFIX .elf
     LINK_DEPENDS ${linker_script}  # link again when the script changes
 )
